@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.cloudflare/
+*.local
+.env
+.env.*
+!.env.example
+/references/
+/AGENTS.md

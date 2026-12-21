@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="theme-color" content="#15141d" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 17' shape-rendering='crispEdges'%3E%3Cpath fill='%2317131c' d='M6 0h3v2h2v3h1V4h2v9h-1v2h-2v2H3v-2H1v-2H0V7h2V5h2V2h2z'/%3E%3Cpath fill='%23e5483b' d='M6 1h2v2h2v3h1v2h1V6h1v7h-1v2h-2v1H4v-1H2v-2H1V8h2V6h2V3h1z'/%3E%3Cpath fill='%23ff9b2e' d='M6 5h2v2h1v2h2v4h-1v2H9v1H5v-1H4v-2H3V10h2V8h1z'/%3E%3Cpath fill='%23ffe27a' d='M6 10h2v2h1v3H8v1H6v-1H5v-3h1z'/%3E%3C/svg%3E"
+    />
+    <title>KCAL GRILL</title>
+  </head>
+  <body>
+    <canvas aria-label="焼き網"></canvas>
+
+    <aside id="side">
+      <header id="wallet">
+        <div id="money">
+          <svg viewBox="0 0 14 17" aria-hidden="true">
+            <path fill="#17131c" d="M6 0h3v2h2v3h1V4h2v9h-1v2h-2v2H3v-2H1v-2H0V7h2V5h2V2h2z" />
+            <path fill="#e5483b" d="M6 1h2v2h2v3h1v2h1V6h1v7h-1v2h-2v1H4v-1H2v-2H1V8h2V6h2V3h1z" />
+            <path fill="#ff9b2e" d="M6 5h2v2h1v2h2v4h-1v2H9v1H5v-1H4v-2H3V10h2V8h1z" />
+            <path fill="#ffe27a" d="M6 10h2v2h1v3H8v1H6v-1H5v-3h1z" />
+          </svg>
+          <b id="kcal">0</b><small>kcal</small>
+        </div>
+        <div id="rate"></div>
+        <div id="combo" hidden>
+          <b id="comboN"></b><span id="comboX"></span><i><u id="comboBar"></u></i>
+        </div>
+      </header>
+      <nav>
+        <button id="treeBtn" aria-label="強化">
+          <img alt="" /><span>強化</span><b id="badge"></b>
+        </button>
+        <button id="menuBtn" aria-label="メニュー" aria-haspopup="dialog">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path fill="currentColor" d="M1 2h14v2H1zM1 7h14v2H1zM1 12h14v2H1z" />
+          </svg>
+        </button>
+      </nav>
+      <div id="tabs">
+        <button data-tab="shop" class="on">お品書き</button>
+        <button data-tab="bots">焼きロボ</button>
+      </div>
+      <div id="shop"></div>
+      <div id="bots" hidden></div>
+    </aside>
+
+    <img id="carry" alt="" hidden />
+    <div id="tip" hidden></div>
+
+    <dialog id="tree">
+      <header>
+        <h2>強化</h2>
+        <div id="treeKcal"></div>
+        <button data-close aria-label="閉じる">×</button>
+      </header>
+      <div id="treeBody">
+        <div id="map"><div id="board"><div id="nodes"></div></div></div>
+        <section id="info"></section>
+      </div>
+    </dialog>
+
+    <dialog id="menu">
+      <h1 tabindex="-1" autofocus>KCAL GRILL</h1>
+
+      <section class="group">
+        <div class="group-head">
+          <h2>セーブ / ロード</h2>
+          <span class="auto-tag">オートセーブ中</span>
+        </div>
+        <textarea
+          id="saveText"
+          rows="2"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="セーブ文字列を貼り付けてロード"
+        ></textarea>
+        <div class="save-actions">
+          <button id="saveCopyBtn">セーブをコピー</button>
+          <button id="saveLoadBtn">文字列からロード</button>
+        </div>
+        <p id="saveMsg" class="msg" aria-live="polite" hidden></p>
+      </section>
+
+      <section class="group">
+        <h2>設定</h2>
+        <div class="setting-row">
+          <span>音声</span>
+          <button id="muteBtn" aria-label="ミュート">
+            <svg viewBox="0 0 16 16" aria-hidden="true">
+              <path fill="currentColor" d="M1 6h3V4h2V2h2v12H6v-2H4v-2H1z" />
+              <path id="waves" fill="currentColor" d="M10 5h2v6h-2zM13 3h2v10h-2z" />
+              <path
+                id="cross"
+                fill="currentColor"
+                d="M10 5h2v2h-2zM14 5h2v2h-2zM12 7h2v2h-2zM10 9h2v2h-2zM14 9h2v2h-2z"
+              />
+            </svg>
+            <span id="muteLabel">ON</span>
+          </button>
+        </div>
+        <label><span>効果音</span><input id="sfxVol" type="range" min="0" max="1" step="0.05" /></label>
+        <label><span>BGM</span><input id="bgmVol" type="range" min="0" max="1" step="0.05" /></label>
+      </section>
+
+      <details class="help">
+        <summary>遊び方</summary>
+        <ul>
+          <li>お品書きで肉を選び、網を押して置きます。網をなぞると続けて並べられます</li>
+          <li class="touchHelp">お品書きはスワイプで移動、長押しで肉の詳細を表示します</li>
+          <li>光ったら食べ頃。押して裏返し、もう一度光ったら回収</li>
+          <li>タレが切れたらボトルを長押し。黒焦げは押してどかします</li>
+          <li>焼きロボは、網の上の丸い印をドラッグして持ち場を決めます</li>
+        </ul>
+      </details>
+      <p class="keys">
+        <span><kbd>Esc</kbd> メニュー</span>
+        <span><kbd>Space</kbd> 強化</span>
+        <span><kbd>1</kbd>〜<kbd>8</kbd> 肉</span>
+        <span><kbd>M</kbd> ミュート</span>
+        <span id="debugKey" hidden><kbd>F2</kbd> デバッグ</span>
+      </p>
+
+      <button id="shareBtn" class="share">
+        <svg viewBox="0 0 12 12" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M0 1h3v1H0zM1 2h3v1H1zM2 3h3v1H2zM3 4h3v1H3zM4 5h4v2H4zM6 7h3v1H6zM7 8h3v1H7zM8 9h3v1H8zM9 10h3v1H9zM10 1h2v1h-2zM9 2h2v1H9zM8 3h2v1H8zM7 4h2v1H7zM3 7h2v1H3zM2 8h2v1H2zM1 9h2v1H1zM0 10h2v1H0z"
+          />
+        </svg>
+        <span>Xでシェア</span>
+      </button>
+
+      <div class="actions">
+        <button id="resetBtn">はじめから</button>
+        <button id="debugBtn" hidden>デバッグ</button>
+        <button class="primary" data-close>とじる</button>
+      </div>
+    </dialog>
+
+    <dialog id="result"></dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "kcal-grill",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:site": "tsc --noEmit && node tools/site.mjs",
+    "preview": "vite preview",
+    "sim": "esbuild tools/sim.ts --bundle --platform=node --outfile=node_modules/.cache/sim.cjs --log-level=warning && node node_modules/.cache/sim.cjs"
+  },
+  "dependencies": {
+    "@fontsource/dotgothic16": "^5.2.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.57.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}
